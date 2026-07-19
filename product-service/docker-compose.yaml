@@ -1,0 +1,17 @@
+
+services:
+  mongodb:
+    image: mongo:7.0.5
+    container_name: product-service-container
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+      MONGO_INITDB_DATABASE: product-service
+    ports:
+      - "27000:27017"
+    volumes:
+      - product-service-data:/data/db
+
+volumes:
+  product-service-data:

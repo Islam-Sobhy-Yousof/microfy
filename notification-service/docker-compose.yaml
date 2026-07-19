@@ -1,0 +1,8 @@
+services:
+  notification-server-mail-server:
+    image: maildev/maildev:latest
+    container_name: notification-server-mail-server
+    restart: unless-stopped
+    ports:
+      - "8090:1080" # Web UI
+      - "1025:1025" # SMTP
